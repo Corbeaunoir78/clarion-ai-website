@@ -207,7 +207,25 @@
     details .pm { transition: transform .45s var(--spring); }
     details[open] .pm { transform: rotate(45deg); }
 
+    /* Sorter card: a scan line reads each task and gives an honest verdict */
+    .sorter { position: relative; display: grid; gap: .6rem; }
+    .sorter li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .8rem 1rem; border-radius: .9rem;
+      background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: rgba(255,255,255,.88); font-size: .92rem; line-height: 1.3;
+      animation: sortRow 9s var(--out) infinite; animation-delay: calc(var(--i) * 1.1s + .5s); }
+    .sorter .v { display: inline-flex; align-items: center; gap: .45rem; flex-shrink: 0; font-size: .75rem; font-weight: 600; color: #8FE3DA; white-space: nowrap;
+      opacity: 0; transform: translateX(-6px); animation: sortV 9s var(--out) infinite; animation-delay: calc(var(--i) * 1.1s + .5s); }
+    .sorter .v.h { color: #F2C57A; }
+    .sorter .m-no { box-shadow: inset 0 0 0 2px #F2C57A; }
+    .sorter::after { content: ''; position: absolute; left: -.5rem; right: -.5rem; top: 0; height: 2px; border-radius: 2px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, #3ECFC3 20%, #3ECFC3 80%, transparent); box-shadow: 0 0 14px 2px rgba(62,207,195,.55);
+      animation: sortScan 9s cubic-bezier(.45,0,.55,1) infinite; }
+    @keyframes sortScan { 0% { top: 0; opacity: 0; } 5% { opacity: 1; } 50% { top: 100%; opacity: 1; } 56%, 100% { top: 100%; opacity: 0; } }
+    @keyframes sortV { 0% { opacity: 0; transform: translateX(-6px); } 6%, 74% { opacity: 1; transform: none; } 82%, 100% { opacity: 0; transform: none; } }
+    @keyframes sortRow { 0% { background: rgba(255,255,255,.06); } 3% { background: rgba(62,207,195,.16); } 12%, 100% { background: rgba(255,255,255,.06); } }
+
     @media (prefers-reduced-motion: reduce) {
+      .sorter .v { opacity: 1; transform: none; }
+      .sorter::after { display: none; }
       *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
       .row { opacity: 1; transform: none; }
       .show:not(.in) .phone { opacity: 1; transform: rotate(4deg); }
@@ -456,10 +474,18 @@
     <!-- BUILT FOR SMEs -->
     <section class="sec">
       <div class="mx-auto max-w-wrap px-5 md:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        <div class="relative overflow-hidden rounded-[1.75rem] aspect-[5/4] lg:aspect-[4/5]" style="box-shadow: var(--float)">
+        <div class="relative overflow-hidden rounded-[1.75rem] lg:aspect-[4/5]" style="box-shadow: var(--float)">
           <div class="ink-bg grain absolute inset-0"></div>
-          <img src="../brand_assets/clarion-mark-transparent.png" alt="" class="absolute right-8 top-8 h-24 w-auto opacity-90" />
-          <p class="absolute inset-x-6 bottom-6 sm:inset-x-8 sm:bottom-8 d text-[1.35rem] !text-white !tracking-[-0.02em] !leading-snug">« Lesquels de nos processus l’IA pourrait-elle vraiment améliorer ? » Chaque mission commence par cette question.</p>
+          <div class="relative flex h-full flex-col justify-between gap-10 p-6 sm:p-8">
+            <img src="../brand_assets/clarion-mark-transparent.png" alt="" class="h-14 w-auto self-end opacity-90" />
+            <ul class="sorter" aria-label="Exemple : comment nous trions les tâches d’une entreprise">
+              <li style="--i:0">Répondre aux mêmes questions des clients<span class="v"><span class="m m-fit"></span>Bien adapté</span></li>
+              <li style="--i:1">Devis et relances<span class="v"><span class="m m-fit"></span>Bien adapté</span></li>
+              <li style="--i:2">Reporting hebdomadaire<span class="v"><span class="m m-test"></span>À tester</span></li>
+              <li style="--i:3">Apaiser un client mécontent<span class="v h"><span class="m m-no"></span>Reste humain</span></li>
+            </ul>
+            <p class="d text-[1.35rem] !text-white !tracking-[-0.02em] !leading-snug">« Lesquels de nos processus l’IA pourrait-elle vraiment améliorer ? » Chaque mission commence par cette question.</p>
+          </div>
         </div>
         <div>
           <h2 class="d text-[2rem] md:text-[2.75rem]">Conçu pour les entreprises de 1 à 250 personnes</h2>
