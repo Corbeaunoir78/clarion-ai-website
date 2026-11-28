@@ -255,6 +255,12 @@ def build_index(t):
          "Il n’est mis en ligne qu’une fois validé par vous. Nous l’ajustons jusqu’à ce qu’il vous plaise, et le prix reste celui convenu."),
         ('Our <a href="privacy.html" class="lnk text-teal-deep">privacy policy</a> lists what we collect, who handles it and how long we keep it.',
          'Notre <a href="privacy.html" class="lnk text-teal-deep">politique de confidentialité</a> détaille ce que nous collectons, qui le traite et combien de temps nous le conservons.'),
+        # --- Audit price + website framing ---
+        ('<span class="text-slate">From</span> <span class="price text-[2.5rem]">€1,500</span>', '<span class="text-slate">À partir de</span> <span class="price text-[2.5rem]">1&nbsp;500&nbsp;€</span>'),
+        ("Fixed quote after a free discovery call.", "Devis ferme après un appel découverte gratuit."),
+        (">A first step into AI</p>", ">Un premier pas vers l’IA</p>"),
+        ("Your site is also the easiest place to start with AI: a booking assistant, a quote form or automatic reminders. To go further, the AI Opportunity Audit shows what else is worth doing.",
+         "Votre site est aussi l’endroit le plus simple pour commencer avec l’IA : un assistant de réservation, un formulaire de devis ou des rappels automatiques. Pour aller plus loin, l’Audit d’opportunités IA montre ce qui vaut la peine d’être fait ensuite."),
         # --- Sticky bar ---
         ("A first read on where AI could help your business.", "Un premier avis sur ce que l’IA pourrait apporter à votre entreprise."),
     ] + [FOOT[2:][0]] * 0, "index.html")
@@ -326,7 +332,9 @@ def build_audit(t):
         ("Start with the free check-up", "Commencer par le check-up gratuit"),
         ("Start the free check-up", "Commencer le check-up gratuit"),
         (">Free check-up</a>", ">Check-up gratuit</a>"),
-        ("Start with a free check-up, then a free discovery call.", "Commencez par un check-up gratuit, puis un appel découverte gratuit."),
+        ('<span class="text-slate">From</span> <span class="d text-[2.5rem]">€1,500</span>', '<span class="text-slate">À partir de</span> <span class="d text-[2.5rem]">1&nbsp;500&nbsp;€</span>'),
+        ("Fixed quote after a free discovery call.", "Devis ferme après un appel découverte gratuit."),
+        ("Start with a free check-up, then a free discovery call.","Commencez par un check-up gratuit, puis un appel découverte gratuit."),
         (">Audit summary</h2>", ">Synthèse de l\u2019audit</h2>"),
         ("Accounting firm, 35 people", "Cabinet comptable, 35 personnes"),
         (">Proposals and reports<", ">Propositions et rapports<"),
