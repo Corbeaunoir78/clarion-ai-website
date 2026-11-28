@@ -214,7 +214,7 @@ def build_index(t):
         ("From €300 for a one-page site. The price depends on the number of pages, languages and features. You get a fixed quote after a free 20-minute call, before any work starts.",
          "À partir de 300&nbsp;€ pour un site d’une page. Le prix dépend du nombre de pages, de langues et de fonctionnalités. Vous recevez un devis ferme après un appel gratuit de 20 minutes, avant tout travail."),
         # --- Hero photo + floating card ---
-        ('alt="A café owner standing behind her counter, arms crossed, smiling"', 'alt="Une gérante de café debout derrière son comptoir, bras croisés, souriante"'),
+        ('alt="A child\'s finger touching the fingertip of a white robotic hand"', 'alt="Le doigt d\'un enfant touche le bout du doigt d\'une main robotique blanche"'),
         ("Prefer to talk first?", "Envie d’en parler d’abord ?"),
         ("A free 20-minute call, in English or French.", "Un appel gratuit de 20 minutes, en français ou en anglais."),
         (">Pick a time</a>", ">Choisir un créneau</a>"),
