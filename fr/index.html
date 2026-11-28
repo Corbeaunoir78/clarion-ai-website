@@ -144,6 +144,60 @@
     .tag { display: inline-flex; align-items: center; border-radius: 999px; padding: .35rem .8rem; font-size: .8125rem; font-weight: 600; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
     .price { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 118%; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #0E1A2F; }
 
+    html { scroll-padding-top: 6.5rem; }
+
+    /* Scroll progress */
+    .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #0F8A8C, #3ECFC3 55%, #F2A93B); pointer-events: none; }
+
+    /* Primary button life: sparkle on hover (all), shine + pulse on the hero and sticky CTAs */
+    .btn-cta { position: relative; }
+    .btn-cta::after { content: '✦'; position: absolute; top: .2rem; right: .55rem; font-size: .7rem; line-height: 1; color: #fff; opacity: 0; transform: scale(.3) rotate(-30deg); transition: opacity .25s ease, transform .5s var(--spring); pointer-events: none; }
+    .btn-cta:hover::after { opacity: .95; transform: scale(1) rotate(0); }
+    .shine-host { overflow: hidden; isolation: isolate; }
+    .shine { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    .shine::before { content: ''; position: absolute; top: -20%; bottom: -20%; width: 40%; left: 0; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-160%) skewX(-12deg); animation: shine 4.5s var(--out) 1.2s infinite; }
+    @keyframes shine { 0% { transform: translateX(-160%) skewX(-12deg) } 35%, 100% { transform: translateX(380%) skewX(-12deg) } }
+    .pulse { display: inline-flex; animation: pulse 3.2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.035) } }
+
+    /* Hero photo with a warm fallback, parallax and a floating booking card */
+    .hero-photo { position: relative; border-radius: 1.75rem; overflow: hidden; aspect-ratio: 4 / 5; max-height: 38rem; margin-left: auto;
+      background: radial-gradient(80% 60% at 30% 20%, #FFD08A, transparent 70%), radial-gradient(70% 60% at 80% 90%, #3ECFC3, transparent 70%), linear-gradient(160deg, #F2A93B, #0F8A8C);
+      box-shadow: var(--float); }
+    .hero-photo img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; will-change: transform; }
+    .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,26,47,.35), transparent 45%); pointer-events: none; }
+    .float-card { position: absolute; left: -1.5rem; bottom: 2rem; z-index: 2; width: min(17.5rem, 80%); border-radius: 1.25rem; background: #fff; padding: 1.1rem 1.25rem 1.25rem;
+      box-shadow: var(--float), inset 0 0 0 1px #E8EFEE; animation: floaty 6s ease-in-out infinite; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+    @media (max-width: 640px) { .float-card { left: .75rem; bottom: .75rem; } }
+
+    /* Hand-drawn underline on the headline */
+    .scribble { position: relative; display: inline-block; }
+    .scribble svg { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .32em; overflow: visible; }
+    .scribble path { fill: none; stroke: #F2A93B; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.1s var(--out) .5s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0 } }
+
+    /* Bobbing step icons */
+    .bob { animation: bob 3.6s ease-in-out infinite; }
+    .bob.b2 { animation-delay: -1.2s; } .bob.b3 { animation-delay: -2.4s; }
+    @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+
+    /* Draw-on checkmarks */
+    .chk path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s var(--out); }
+    .in-view .chk path { stroke-dashoffset: 0; }
+    .in-view li:nth-child(2) .chk path { transition-delay: .18s; } .in-view li:nth-child(3) .chk path { transition-delay: .36s; } .in-view li:nth-child(4) .chk path { transition-delay: .54s; }
+
+    /* Featured tier breathes; cards lift */
+    .breathe { animation: breathe 5s ease-in-out infinite; }
+    @keyframes breathe { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.012) } }
+    .lift { transition: transform .55s var(--spring); }
+    .lift:hover { transform: translateY(-6px); }
+
+    /* Sticky CTA bar */
+    .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); transition: transform .5s var(--out), opacity .3s ease; }
+    .sticky-cta[data-show="false"] { transform: translateY(110%); opacity: 0; pointer-events: none; }
+    body { padding-bottom: 5.5rem; }
+
     details summary { list-style: none; cursor: pointer; border-radius: 6px; }
     details summary::-webkit-details-marker { display: none; }
     details summary .q { transition: opacity .2s ease; }
@@ -156,10 +210,13 @@
       *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
       .row { opacity: 1; transform: none; }
       .show:not(.in) .phone { opacity: 1; transform: rotate(4deg); }
+      .scribble path, .chk path { stroke-dashoffset: 0; }
+      .shine { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <header id="top" class="fixed inset-x-0 top-0 z-50 px-4 md:px-8 pt-4">
     <nav class="mx-auto max-w-wrap flex items-center justify-between rounded-full bg-white/80 backdrop-blur-xl pl-4 pr-2 py-2" style="box-shadow: var(--elev), inset 0 0 0 1px rgba(220,230,229,.9)">
@@ -183,17 +240,44 @@
     <section class="hero-bg grain relative overflow-hidden">
       <div class="rings" aria-hidden="true"><div class="core"></div></div>
       <div class="relative z-10 mx-auto max-w-wrap px-5 md:px-8 pt-28 md:pt-32 pb-20 md:pb-28 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
-        <div class="lg:col-span-6">
-          <h1 class="d text-[2.35rem] sm:text-[3.25rem] lg:text-[3.6rem]">Trouvez où l’IA a sa place dans votre entreprise, et où elle n’en a pas.</h1>
+        <div class="lg:col-span-7">
+          <h1 class="d text-[2.35rem] sm:text-[3.25rem] lg:text-[3.6rem]">Trouvez où l’IA a sa place dans votre entreprise, <span class="scribble">et où elle n’en a pas.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C 60 4, 120 17, 180 9 S 270 6, 297 11" /></svg></span></h1>
           <p class="mt-7 max-w-copy text-lg text-slate">Nous aidons les petites entreprises, des indépendants aux équipes de 250 personnes, à distinguer l’IA qui vaut la peine du simple effet de mode. Vous obtenez un diagnostic honnête, indépendant des fournisseurs, en langage clair, et un plan précis de ce qu’il faut faire en premier.</p>
-          <div class="mt-10 flex flex-wrap gap-3">
-            <a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-cta">Commencez votre check-up IA gratuit</a>
+          <div class="mt-10 flex flex-wrap items-center gap-3">
+            <span class="pulse"><a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-cta shine-host">Commencez votre check-up IA gratuit<span class="shine" aria-hidden="true"></span></a></span>
             <a href="#checkup" class="btn btn-line">Voir comment ça marche</a>
           </div>
           <p class="mt-6 text-sm text-slate">Quelques minutes suffisent. Gratuit, sans engagement.</p>
         </div>
 
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-5 relative">
+          <!-- Photo: Vitaly Gariev on Unsplash (Unsplash License), unsplash.com/photos/QGg-vsPYbu8. If it fails to load, the warm gradient shows instead. -->
+          <figure class="hero-photo">
+            <img id="heroImg" src="../brand_assets/hero-owner.webp" alt="Une gérante de café debout derrière son comptoir, bras croisés, souriante" width="900" height="1125" fetchpriority="high" onerror="this.remove()" />
+          </figure>
+          <div class="float-card">
+            <p class="font-bold text-ink">Envie d’en parler d’abord ?</p>
+            <p class="mt-1 text-sm leading-snug text-slate">Un appel gratuit de 20 minutes, en français ou en anglais.</p>
+            <a href="https://calendly.com/ai-clarion-consult/clarion-ai-discovery-call" target="_blank" rel="noopener" class="btn btn-line !py-2.5 !px-4 mt-3 text-sm">Choisir un créneau</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHERE AI FITS (interactive map) -->
+    <section id="fit" class="sec">
+      <div class="mx-auto max-w-wrap px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-5">
+          <h2 class="d text-[2rem] md:text-[2.75rem]">Voyez où l’IA aide le plus souvent une entreprise comme la vôtre</h2>
+          <p class="mt-5 max-w-copy text-lg text-slate">Certaines tâches s’y prêtent bien, d’autres méritent un test, et certaines doivent rester humaines. Voici le tableau habituel, secteur par secteur.</p>
+          <dl class="mt-10 divide-y divide-haze border-y border-haze">
+            <div class="flex items-baseline gap-5 py-4"><dt class="sr-only">Taille d’entreprise</dt><dd class="price w-[7.5rem] shrink-0 text-[2rem]">1–<span class="count" data-to="250">250</span></dd><dd class="text-slate">personnes : la taille des entreprises avec lesquelles nous travaillons</dd></div>
+            <div class="flex items-baseline gap-5 py-4"><dt class="sr-only">Appel découverte</dt><dd class="price w-[7.5rem] shrink-0 text-[2rem]"><span class="count" data-to="20">20</span>&nbsp;min</dd><dd class="text-slate">appel découverte gratuit</dd></div>
+            <div class="flex items-baseline gap-5 py-4"><dt class="sr-only">Délai pour un site</dt><dd class="price w-[7.5rem] shrink-0 text-[2rem]">7–<span class="count" data-from="7" data-to="10">10</span></dd><dd class="text-slate">jours pour mettre un nouveau site en ligne</dd></div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-7">
           <div id="mapCard" class="rounded-[1.75rem] bg-white p-5 sm:p-7" style="box-shadow: var(--float), inset 0 0 0 1px #E8EFEE">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
               <h2 class="d text-xl !tracking-[-0.02em]">Là où l’IA est généralement utile</h2>
@@ -264,17 +348,17 @@
         <ol class="relative mt-16 grid md:grid-cols-3 gap-10">
           <span class="absolute left-[1.15rem] top-2 bottom-24 w-0.5 bg-haze md:left-0 md:right-0 md:top-[1.15rem] md:bottom-auto md:h-0.5 md:w-auto" aria-hidden="true"></span>
           <li class="relative pl-14 md:pl-0">
-            <span class="absolute left-0 top-0 md:static grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-teal text-sm font-bold text-white" style="box-shadow: 0 0 0 6px #F6F9F8">1</span>
+            <span class="bob absolute left-0 top-0 md:relative grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-teal text-white" style="box-shadow: 0 0 0 6px #F6F9F8" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17M9 12h6M9 16h4"/></svg><span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-amber text-[.7rem] font-bold text-ink">1</span></span>
             <h3 class="md:mt-6 text-lg font-bold text-ink">Répondez à quelques questions</h3>
             <p class="mt-2 text-slate">Sur votre équipe, vos outils et ce qui vous prend le plus de temps. Quelques minutes suffisent.</p>
           </li>
           <li class="relative pl-14 md:pl-0">
-            <span class="absolute left-0 top-0 md:static grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-white text-sm font-bold text-teal" style="box-shadow: 0 0 0 6px #F6F9F8, inset 0 0 0 2px #0F8A8C">2</span>
+            <span class="bob b2 absolute left-0 top-0 md:relative grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-white text-teal" style="box-shadow: 0 0 0 6px #F6F9F8, inset 0 0 0 2px #0F8A8C" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-amber text-[.7rem] font-bold text-ink">2</span></span>
             <h3 class="md:mt-6 text-lg font-bold text-ink">Nous analysons vos réponses</h3>
             <p class="mt-2 text-slate">Nous comparons vos réponses à ce qui fonctionne pour des entreprises comme la vôtre et repérons les gains rapides probables.</p>
           </li>
           <li class="relative pl-14 md:pl-0">
-            <span class="absolute left-0 top-0 md:static grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-white text-sm font-bold text-teal" style="box-shadow: 0 0 0 6px #F6F9F8, inset 0 0 0 2px #0F8A8C">3</span>
+            <span class="bob b3 absolute left-0 top-0 md:relative grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-white text-teal" style="box-shadow: 0 0 0 6px #F6F9F8, inset 0 0 0 2px #0F8A8C" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-amber text-[.7rem] font-bold text-ink">3</span></span>
             <h3 class="md:mt-6 text-lg font-bold text-ink">Vous recevez un premier avis</h3>
             <p class="mt-2 text-slate">Un court résumé de ce que l’IA pourrait vous apporter, par e-mail. Nous vous invitons ensuite à un appel découverte gratuit pour aller plus loin.</p>
           </li>
@@ -296,10 +380,15 @@
             <li class="flex gap-4"><span class="m m-test mt-[.45rem]"></span><div><h3 class="font-bold text-ink">De la place pour l’IA quand elle aide</h3><p class="text-slate">Ajoutez un assistant de réservation, un formulaire de devis ou des rappels automatiques quand vous êtes prêt.</p></div></li>
           </ul>
         </div>
-        <div class="lg:col-span-5 lg:mt-3 rounded-[1.75rem] bg-paper p-8 md:p-10" style="box-shadow: inset 0 0 0 1px #DCE6E5">
+        <div class="breathe watch lg:col-span-5 lg:mt-3 rounded-[1.75rem] bg-paper p-8 md:p-10" style="box-shadow: var(--elev), inset 0 0 0 1.5px #F2A93B">
           <p class="font-semibold text-ink">Création de site web</p>
           <p class="mt-4 flex items-baseline gap-3"><span class="text-slate">À partir de</span><span class="price text-[3.75rem] md:text-[4.5rem]">300&nbsp;€</span></p>
           <p class="mt-4 text-slate">Pour un site d’une page. Vous recevez un devis ferme après un appel gratuit de 20 minutes, avant tout travail. L’hébergement et les mises à jour sont disponibles en forfait mensuel.</p>
+          <ul class="mt-6 space-y-3 text-ink">
+            <li class="flex items-start gap-3"><svg class="chk mt-1 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0F8A8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>Prix ferme, convenu avant de commencer</li>
+            <li class="flex items-start gap-3"><svg class="chk mt-1 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0F8A8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>Retouches jusqu’à votre validation</li>
+            <li class="flex items-start gap-3"><svg class="chk mt-1 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0F8A8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>En ligne en 7 à 10 jours</li>
+          </ul>
           <div class="mt-8 flex flex-col gap-3">
             <a href="https://calendly.com/ai-clarion-consult/clarion-ai-discovery-call" target="_blank" rel="noopener" class="btn btn-cta">Réserver un appel gratuit de 20&nbsp;minutes</a>
             <a href="#work" class="btn btn-line">Voir nos réalisations</a>
@@ -380,8 +469,38 @@
       </div>
     </section>
 
+    <!-- PROMISE (risk reversal: only real commitments) -->
+    <section id="promise" class="sec bg-white">
+      <div class="mx-auto max-w-wrap px-5 md:px-8">
+        <h2 class="d max-w-3xl text-[2rem] md:text-[2.75rem]">Aucun risque à vous renseigner</h2>
+        <p class="mt-5 max-w-copy text-lg text-slate">Quatre engagements que nous prenons envers chaque entreprise, avant que vous ne dépensiez quoi que ce soit.</p>
+        <div class="watch mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="lift rounded-[1.5rem] bg-paper p-7" style="box-shadow: inset 0 0 0 1px #DCE6E5">
+            <svg class="chk h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="#0F8A8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>
+            <h3 class="mt-5 text-lg font-bold text-ink">Gratuit pour commencer</h3>
+            <p class="mt-2 text-slate">Le check-up IA et l’appel de 20 minutes ne coûtent rien et ne vous engagent à rien.</p>
+          </div>
+          <div class="lift rounded-[1.5rem] bg-paper p-7" style="box-shadow: inset 0 0 0 1px #DCE6E5">
+            <svg class="chk h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="#0F8A8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>
+            <h3 class="mt-5 text-lg font-bold text-ink">Un prix ferme</h3>
+            <p class="mt-2 text-slate">Vous validez un devis ferme avant tout travail. Aucun supplément surprise sur la facture.</p>
+          </div>
+          <div class="lift rounded-[1.5rem] bg-paper p-7" style="box-shadow: inset 0 0 0 1px #DCE6E5">
+            <svg class="chk h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="#0F8A8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>
+            <h3 class="mt-5 text-lg font-bold text-ink">Des retouches jusqu’à votre validation</h3>
+            <p class="mt-2 text-slate">Votre site n’est mis en ligne que lorsqu’il vous plaît. Nous l’ajustons jusqu’à votre validation.</p>
+          </div>
+          <div class="lift rounded-[1.5rem] bg-paper p-7" style="box-shadow: inset 0 0 0 1px #DCE6E5">
+            <svg class="chk h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="#0F8A8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>
+            <h3 class="mt-5 text-lg font-bold text-ink">Un « pas encore » honnête</h3>
+            <p class="mt-2 text-slate">Si l’IA n’en vaut pas la peine pour vous aujourd’hui, nous vous le disons, expliquons pourquoi, et ne vous vendons rien.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ -->
-    <section id="faq" class="sec bg-white">
+    <section id="faq" class="sec">
       <div class="mx-auto max-w-wrap px-5 md:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12">
         <div class="lg:col-span-4">
           <h2 class="d text-[2rem] md:text-[2.75rem]">Les questions que les dirigeants nous posent</h2>
@@ -389,27 +508,39 @@
         </div>
         <div class="lg:col-span-8 divide-y divide-haze border-y border-haze">
           <details class="py-6" open>
-            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Le check-up est-il vraiment gratuit ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper text-xl text-teal" aria-hidden="true">+</span></summary>
+            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Le check-up est-il vraiment gratuit ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-xl text-teal" aria-hidden="true">+</span></summary>
             <p class="mt-3 max-w-copy text-slate">Oui. Vous répondez à quelques questions et recevez un premier avis sur ce que l’IA pourrait vous apporter. Aucune obligation d’acheter quoi que ce soit ensuite.</p>
           </details>
           <details class="py-6">
-            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Faut-il du personnel technique pour travailler avec vous ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper text-xl text-teal" aria-hidden="true">+</span></summary>
+            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Nous sommes une petite entreprise. L’IA, c’est vraiment pour nous ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-xl text-teal" aria-hidden="true">+</span></summary>
+            <p class="mt-3 max-w-copy text-slate">Dans une petite équipe, chaque heure gagnée compte. Nous ne travaillons qu’avec des entreprises de 1 à 250 personnes, donc nos conseils sont adaptés à votre taille et à votre budget. Si cela n’en vaut pas encore la peine, nous vous le dirons.</p>
+          </details>
+          <details class="py-6">
+            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Combien de temps cela va-t-il me prendre ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-xl text-teal" aria-hidden="true">+</span></summary>
+            <p class="mt-3 max-w-copy text-slate">Le check-up prend quelques minutes, et l’appel découverte 20 minutes. Pour un site, vous nous envoyez vos textes et vos photos, et nous nous occupons du reste.</p>
+          </details>
+          <details class="py-6">
+            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Et si le site ne me plaît pas ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-xl text-teal" aria-hidden="true">+</span></summary>
+            <p class="mt-3 max-w-copy text-slate">Il n’est mis en ligne qu’une fois validé par vous. Nous l’ajustons jusqu’à ce qu’il vous plaise, et le prix reste celui convenu.</p>
+          </details>
+          <details class="py-6">
+            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Faut-il du personnel technique pour travailler avec vous ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-xl text-teal" aria-hidden="true">+</span></summary>
             <p class="mt-3 max-w-copy text-slate">Non. Nous travaillons avec les dirigeants, les managers et les personnes qui font le travail au quotidien. Notre rôle est de faire le lien entre votre activité et la technologie.</p>
           </details>
           <details class="py-6">
-            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Et si l’IA ne nous convient pas ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper text-xl text-teal" aria-hidden="true">+</span></summary>
+            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Et si l’IA ne nous convient pas ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-xl text-teal" aria-hidden="true">+</span></summary>
             <p class="mt-3 max-w-copy text-slate">Nous vous le dirons. Un « pas encore » clair, avec les raisons et ce qui pourrait changer la donne, est déjà un résultat utile.</p>
           </details>
           <details class="py-6">
-            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Que se passe-t-il après le check-up ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper text-xl text-teal" aria-hidden="true">+</span></summary>
+            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Que se passe-t-il après le check-up ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-xl text-teal" aria-hidden="true">+</span></summary>
             <p class="mt-3 max-w-copy text-slate">C’est vous qui décidez. Beaucoup de dirigeants appliquent eux-mêmes les gains rapides. Si vous voulez aller plus loin, nous en discutons lors d’un appel découverte gratuit, y compris pour savoir si l’<a href="audit.html" class="lnk text-teal-deep">Audit d’opportunités IA</a> vous convient.</p>
           </details>
           <details class="py-6">
-            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Combien coûte un site web ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper text-xl text-teal" aria-hidden="true">+</span></summary>
+            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Combien coûte un site web ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-xl text-teal" aria-hidden="true">+</span></summary>
             <p class="mt-3 max-w-copy text-slate">À partir de 300&nbsp;€ pour un site d’une page. Le prix dépend du nombre de pages, de langues et de fonctionnalités. Vous recevez un devis ferme après un appel gratuit de 20 minutes, avant tout travail.</p>
           </details>
           <details class="py-6">
-            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Que deviennent nos données ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper text-xl text-teal" aria-hidden="true">+</span></summary>
+            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">Que deviennent nos données ?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-xl text-teal" aria-hidden="true">+</span></summary>
             <p class="mt-3 max-w-copy text-slate">Nous les traitons de façon confidentielle et n’utilisons que ce dont l’évaluation a besoin. La protection des données fait partie de chaque recommandation.</p>
           </details>
         </div>
@@ -453,6 +584,13 @@
       <p class="text-slate">© 2026 Clarion AI</p>
     </div>
   </footer>
+
+  <div class="sticky-cta" id="stickyCta" data-show="false">
+    <div class="mx-auto max-w-wrap flex items-center justify-between gap-4 rounded-full bg-ink/95 backdrop-blur-xl p-2 sm:pl-6" style="box-shadow: var(--float)">
+      <p class="hidden sm:block text-[.95rem] text-white/80"><span class="font-semibold text-white">Check-up IA gratuit.</span> Un premier avis sur ce que l’IA pourrait apporter à votre entreprise.</p>
+      <span class="pulse w-full sm:w-auto"><a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-cta shine-host w-full sm:w-auto !py-3">Commencer le check-up gratuit<span class="shine" aria-hidden="true"></span></a></span>
+    </div>
+  </div>
 
   <script>
     // [level, task, owner's pain point, what AI does about it]
@@ -516,6 +654,49 @@
     }));
     render('services');
 
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Scroll progress, sticky CTA and hero parallax (one rAF-throttled scroll handler)
+    (() => {
+      const bar = document.getElementById('progress');
+      const sticky = document.getElementById('stickyCta');
+      const hero = document.querySelector('.hero-bg');
+      const contact = document.getElementById('contact');
+      const img = document.getElementById('heroImg');
+      let ticking = false;
+      function update() {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+        const pastHero = hero.getBoundingClientRect().bottom < 80;
+        const atContact = contact.getBoundingClientRect().top < innerHeight - 40;
+        sticky.dataset.show = String(pastHero && !atContact);
+        if (img && !reduceMotion) {
+          const r = hero.getBoundingClientRect();
+          if (r.bottom > 0) img.style.transform = `translateY(${Math.min(Math.max(-r.top, 0) * 0.08, 30)}px)`;
+        }
+      }
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', update);
+      update();
+    })();
+
+    // Count-up stats, draw-on checkmarks: run once when they scroll into view
+    (() => {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target.classList.contains('count')) {
+          const el = e.target, to = +el.dataset.to, from = +(el.dataset.from || 0);
+          if (reduceMotion) return;
+          const t0 = performance.now(), dur = 1400;
+          const step = t => { const p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+          el.textContent = from; requestAnimationFrame(step);
+        } else e.target.classList.add('in-view');
+      }), { threshold: 0.4 });
+      document.querySelectorAll('.count, .watch').forEach(el => io.observe(el));
+    })();
+
     // Work showcase: the phone slides in once, when the project comes into view
     document.querySelectorAll('.show').forEach(el => new IntersectionObserver(([e], io) => {
       if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); }
@@ -525,7 +706,7 @@
     (() => {
       const hero = document.querySelector('.hero-bg');
       const wrap = hero.querySelector('.rings');
-      const card = document.getElementById('mapCard');
+      const card = hero.querySelector('.hero-photo');
       const N = 5, PERIOD = 15000, MAXR = 900;
       const rings = Array.from({ length: N }, () => wrap.appendChild(Object.assign(document.createElement('div'), { className: 'ring' })));
       const prev = new Array(N).fill(0);

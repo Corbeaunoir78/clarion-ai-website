@@ -61,7 +61,7 @@ FOOT = [
 def build_index(t):
     t = common(t, "index.html")
     t = sub(t, [
-        ("Find where AI fits in your business, and where it doesn't.", "Trouvez où l\u2019IA a sa place dans votre entreprise, et où elle n\u2019en a pas."),
+        ("Find where AI fits in your business, <span class=\"scribble\">and where it doesn't.<svg", "Trouvez où l\u2019IA a sa place dans votre entreprise, <span class=\"scribble\">et où elle n\u2019en a pas.<svg"),
         ("Find where AI fits in your business", "Trouvez où l\u2019IA a sa place dans votre entreprise"),
         ("Clarion AI helps small businesses, from solo founders to teams of 250, find where AI genuinely helps, and where it doesn't. Start with a free AI check-up.",
          "Clarion AI aide les petites entreprises, des indépendants aux équipes de 250 personnes, à trouver où l\u2019IA aide vraiment, et où elle n\u2019aide pas. Commencez par un check-up IA gratuit."),
@@ -213,6 +213,48 @@ def build_index(t):
         ("How much does a website cost?", "Combien coûte un site web ?"),
         ("From €300 for a one-page site. The price depends on the number of pages, languages and features. You get a fixed quote after a free 20-minute call, before any work starts.",
          "À partir de 300&nbsp;€ pour un site d’une page. Le prix dépend du nombre de pages, de langues et de fonctionnalités. Vous recevez un devis ferme après un appel gratuit de 20 minutes, avant tout travail."),
+        # --- Hero photo + floating card ---
+        ('alt="A café owner standing behind her counter, arms crossed, smiling"', 'alt="Une gérante de café debout derrière son comptoir, bras croisés, souriante"'),
+        ("Prefer to talk first?", "Envie d’en parler d’abord ?"),
+        ("A free 20-minute call, in English or French.", "Un appel gratuit de 20 minutes, en français ou en anglais."),
+        (">Pick a time</a>", ">Choisir un créneau</a>"),
+        # --- Where AI fits section + stats ---
+        ("See where AI usually helps a business like yours", "Voyez où l’IA aide le plus souvent une entreprise comme la vôtre"),
+        ("Some tasks are a strong fit, some are worth testing, and some should stay human. Here is the usual picture, sector by sector.",
+         "Certaines tâches s’y prêtent bien, d’autres méritent un test, et certaines doivent rester humaines. Voici le tableau habituel, secteur par secteur."),
+        (">Business size</dt>", ">Taille d’entreprise</dt>"),
+        (">Discovery call</dt>", ">Appel découverte</dt>"),
+        (">Website delivery</dt>", ">Délai pour un site</dt>"),
+        ("people: the size of businesses we work with", "personnes : la taille des entreprises avec lesquelles nous travaillons"),
+        (">free discovery call</dd>", ">appel découverte gratuit</dd>"),
+        ("days to get a new website live", "jours pour mettre un nouveau site en ligne"),
+        # --- Price checklist ---
+        ("Fixed price, agreed before we start</li>", "Prix ferme, convenu avant de commencer</li>"),
+        ("Revisions until you approve it</li>", "Retouches jusqu’à votre validation</li>"),
+        ("Live in 7 to 10 days</li>", "En ligne en 7 à 10 jours</li>"),
+        # --- Promise ---
+        ("No risk in finding out", "Aucun risque à vous renseigner"),
+        ("Four commitments we make to every business, before you spend anything.", "Quatre engagements que nous prenons envers chaque entreprise, avant que vous ne dépensiez quoi que ce soit."),
+        (">Free to start</h3>", ">Gratuit pour commencer</h3>"),
+        ("The AI check-up and the 20-minute call cost nothing, and you're not committing to anything.", "Le check-up IA et l’appel de 20 minutes ne coûtent rien et ne vous engagent à rien."),
+        (">A fixed price</h3>", ">Un prix ferme</h3>"),
+        ("You approve a fixed quote before any work starts. No surprise extras on the invoice.", "Vous validez un devis ferme avant tout travail. Aucun supplément surprise sur la facture."),
+        (">Revisions until you approve</h3>", ">Des retouches jusqu’à votre validation</h3>"),
+        ("Your website goes live only when you're happy with it. We adjust it until you approve.", "Votre site n’est mis en ligne que lorsqu’il vous plaît. Nous l’ajustons jusqu’à votre validation."),
+        ('>An honest "not yet"</h3>', ">Un « pas encore » honnête</h3>"),
+        ("If AI isn't worth it for you today, we tell you, explain why, and don't sell you anything.", "Si l’IA n’en vaut pas la peine pour vous aujourd’hui, nous vous le disons, expliquons pourquoi, et ne vous vendons rien."),
+        # --- FAQ objections ---
+        ("We're a small business. Is AI really for us?", "Nous sommes une petite entreprise. L’IA, c’est vraiment pour nous ?"),
+        ("Small teams feel every hour saved. We only work with businesses of 1 to 250 people, so our advice fits your size and budget. If it isn't worth it yet, we'll say so.",
+         "Dans une petite équipe, chaque heure gagnée compte. Nous ne travaillons qu’avec des entreprises de 1 à 250 personnes, donc nos conseils sont adaptés à votre taille et à votre budget. Si cela n’en vaut pas encore la peine, nous vous le dirons."),
+        ("How much of my time will this take?", "Combien de temps cela va-t-il me prendre ?"),
+        ("The check-up takes a few minutes, and the discovery call 20 minutes. For a website, you send us your content and photos, and we handle the rest.",
+         "Le check-up prend quelques minutes, et l’appel découverte 20 minutes. Pour un site, vous nous envoyez vos textes et vos photos, et nous nous occupons du reste."),
+        ("What if I don't like the website?", "Et si le site ne me plaît pas ?"),
+        ("It doesn't go live until you approve it. We adjust it until you're happy, and the price stays the one you agreed.",
+         "Il n’est mis en ligne qu’une fois validé par vous. Nous l’ajustons jusqu’à ce qu’il vous plaise, et le prix reste celui convenu."),
+        # --- Sticky bar ---
+        ("A first read on where AI could help your business.", "Un premier avis sur ce que l’IA pourrait apporter à votre entreprise."),
     ] + [FOOT[2:][0]] * 0, "index.html")
     t = t.replace(">Legal notice</a>", ">Mentions légales</a>").replace(">Privacy</a>", ">Confidentialité</a>")
 
