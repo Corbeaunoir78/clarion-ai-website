@@ -36,6 +36,11 @@
     .btn:hover { transform: translateY(-2px); }
     .btn:active { transform: translateY(0) scale(.97); transition-duration: .1s; }
     .btn-teal { background: #0F8A8C; color: #fff; box-shadow: 0 1px 2px rgba(11,102,104,.3), 0 10px 22px -8px rgba(15,138,140,.55); }
+    .btn-cta { background: #F2A93B; color: #0E1A2F; box-shadow: inset 0 -2px 0 rgba(14,26,47,.14), 0 1px 2px rgba(150,90,10,.35), 0 12px 26px -8px rgba(242,169,59,.75); }
+    .btn-cta:hover { background: #FFB84D; }
+    .btn-cta:focus-visible { outline-color: #FFD08A; }
+    header nav .btn, header nav .d { white-space: nowrap; }
+    @media (max-width: 420px) { header nav .btn { padding-inline: .95rem !important; font-size: .8125rem; } header nav > div:last-child { gap: .75rem; } }
     :is(.btn, .lnk):focus-visible { outline: 2px solid #3ECFC3; outline-offset: 3px; }
     .lnk { position: relative; font-weight: 600; border-radius: 3px; transition: opacity .2s ease; }
     .lnk::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px; background: #0F8A8C; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--spring); }
@@ -57,7 +62,7 @@
         <img src="../brand_assets/clarion-mark-transparent.png" alt="" class="h-8 w-auto" />
         <span class="d whitespace-nowrap text-[0.95rem] !tracking-[0.02em] !leading-none">CLARION AI</span>
       </a>
-      <div class="flex items-center gap-3 sm:gap-4"><a href="../privacy.html" hreflang="en" lang="en" class="lnk text-sm" aria-label="English version">EN</a><a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-teal !py-3 !px-5 text-sm whitespace-nowrap">Check-up<span class="hidden sm:inline">&nbsp;gratuit</span></a></div>
+      <div class="flex items-center gap-3 sm:gap-4"><a href="../privacy.html" hreflang="en" lang="en" class="lnk text-sm" aria-label="English version">EN</a><a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-cta !py-3 !px-5 text-sm whitespace-nowrap">Check-up<span class="hidden sm:inline">&nbsp;gratuit</span></a></div>
     </nav>
   </header>
 

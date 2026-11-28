@@ -27,6 +27,7 @@
           colors: {
             ink: '#0E1A2F', slate: '#5A6679', paper: '#F6F9F8', haze: '#DCE6E5',
             teal: { DEFAULT: '#0F8A8C', deep: '#0B6668', aqua: '#3ECFC3', wash: '#E3F5F2' },
+            amber: { DEFAULT: '#F2A93B', deep: '#B9781A', light: '#FFD08A', wash: '#FDF1DC' },
             off: '#B7C1C6',
           },
           fontFamily: { display: ['Archivo', 'system-ui', 'sans-serif'], sans: ['"Public Sans"', 'system-ui', 'sans-serif'] },
@@ -59,6 +60,7 @@
     .hero-bg { background:
       radial-gradient(52rem 32rem at 92% 8%, rgba(62,207,195,.26), transparent 62%),
       radial-gradient(36rem 28rem at 0% 0%, rgba(15,138,140,.10), transparent 60%),
+      radial-gradient(30rem 20rem at 8% 100%, rgba(242,169,59,.16), transparent 65%),
       radial-gradient(44rem 22rem at 55% 105%, rgba(220,230,229,.9), transparent 70%),
       #F6F9F8; }
     .ink-bg { background:
@@ -66,11 +68,17 @@
       radial-gradient(30rem 22rem at 0% 100%, rgba(15,138,140,.32), transparent 62%),
       #0E1A2F; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-weight: 700; line-height: 1; padding: 1.05rem 1.6rem;
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; border-radius: 999px; font-weight: 700; line-height: 1.2; padding: 1.05rem 1.6rem;
       transition: transform .45s var(--spring), opacity .2s ease; }
     .btn:hover { transform: translateY(-2px); }
     .btn:active { transform: translateY(0) scale(.97); transition-duration: .1s; }
     .btn-teal { background: #0F8A8C; color: #fff; box-shadow: 0 1px 2px rgba(11,102,104,.3), 0 10px 22px -8px rgba(15,138,140,.55); }
+    /* Primary action: warm amber, the complement of the teal brand. Ink text = 8.8:1 contrast. */
+    .btn-cta { background: #F2A93B; color: #0E1A2F; box-shadow: inset 0 -2px 0 rgba(14,26,47,.14), 0 1px 2px rgba(150,90,10,.35), 0 12px 26px -8px rgba(242,169,59,.75); }
+    .btn-cta:hover { background: #FFB84D; }
+    .btn-cta:focus-visible { outline-color: #FFD08A; }
+    header nav .btn, header nav .d { white-space: nowrap; }
+    @media (max-width: 420px) { header nav .btn { padding-inline: .95rem !important; font-size: .8125rem; } header nav > div:last-child { gap: .75rem; } }
     .btn-line { color: #0E1A2F; box-shadow: inset 0 0 0 1.5px #C9D6D5; background: rgba(255,255,255,.6); }
     .btn-white { background: #fff; color: #0E1A2F; }
     .btn-ghost-dark { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.28); }
@@ -121,6 +129,20 @@
     .pcard:hover .ptxt { opacity: 1; transform: none; }
     @media (hover: none) { .pdot .m-fit, .ptxt { opacity: 1; transform: none; } .pdot .m-no { opacity: 0; } }
 
+    /* Work showcase: browser + phone frames around real screenshots */
+    .browser { border-radius: 1rem; background: #fff; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,.2), 0 30px 60px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+    .browser-bar { display: flex; align-items: center; gap: .4rem; padding: .7rem .9rem; background: #EEF2F2; border-bottom: 1px solid #DCE6E5; }
+    .browser-bar i { width: .6rem; height: .6rem; border-radius: 999px; background: #C9D6D5; }
+    .browser-url { margin-left: .8rem; flex: 1; max-width: 18rem; padding: .3rem .8rem; border-radius: 999px; background: #fff; font-size: .75rem; color: #5A6679; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .phone { position: absolute; width: 31%; max-width: 13rem; right: -4%; bottom: -10%; border-radius: 1.9rem; padding: .45rem; background: #0B1424;
+      box-shadow: 0 0 0 1.5px rgba(255,255,255,.14), 0 30px 60px -18px rgba(0,0,0,.7); }
+    .phone img { border-radius: 1.5rem; display: block; width: 100%; }
+    .show .phone { transition: transform 1s var(--out) .15s, opacity .8s ease .15s; }
+    .show:not(.in) .phone { opacity: 0; transform: translateY(2.5rem) rotate(4deg); }
+    .show.in .phone { transform: rotate(4deg); }
+    .tag { display: inline-flex; align-items: center; border-radius: 999px; padding: .35rem .8rem; font-size: .8125rem; font-weight: 600; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+    .price { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 118%; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #0E1A2F; }
+
     details summary { list-style: none; cursor: pointer; border-radius: 6px; }
     details summary::-webkit-details-marker { display: none; }
     details summary .q { transition: opacity .2s ease; }
@@ -132,6 +154,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
       .row { opacity: 1; transform: none; }
+      .show:not(.in) .phone { opacity: 1; transform: rotate(4deg); }
     }
   </style>
 </head>
@@ -146,10 +169,11 @@
       <div class="hidden md:flex items-center gap-8 text-[0.95rem]">
         <a href="#pains" class="lnk">Sound familiar?</a>
         <a href="#checkup" class="lnk">How it works</a>
+        <a href="#websites" class="lnk">Websites</a>
         <a href="audit.html" class="lnk">The audit</a>
         <a href="#faq" class="lnk">Questions</a>
       </div>
-      <div class="flex items-center gap-4"><a href="fr/index.html" hreflang="fr" lang="fr" class="lnk text-sm" aria-label="Version française">FR</a><a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="btn btn-teal !py-3 !px-5 text-sm">Free AI check-up</a></div>
+      <div class="flex items-center gap-4"><a href="fr/index.html" hreflang="fr" lang="fr" class="lnk text-sm" aria-label="Version française">FR</a><a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="btn btn-cta !py-3 !px-5 text-sm">Free AI check-up</a></div>
     </nav>
   </header>
 
@@ -162,7 +186,7 @@
           <h1 class="d text-[2.35rem] sm:text-[3.25rem] lg:text-[3.6rem]">Find where AI fits in your business, and where it doesn't.</h1>
           <p class="mt-7 max-w-copy text-lg text-slate">We help small businesses, from solo founders to teams of 250, separate the AI worth doing from the hype. You get an honest, vendor-neutral diagnosis in plain language, and a clear plan for what to do first.</p>
           <div class="mt-10 flex flex-wrap gap-3">
-            <a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="btn btn-teal">Start your free AI check-up</a>
+            <a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="btn btn-cta">Start your free AI check-up</a>
             <a href="#checkup" class="btn btn-line">See how it works</a>
           </div>
           <p class="mt-6 text-sm text-slate">Takes a few minutes. Free, with no commitment.</p>
@@ -226,7 +250,7 @@
         </div>
         <div class="mt-16 flex flex-col md:flex-row md:items-center justify-between gap-8 rounded-[1.75rem] bg-paper p-8 md:p-10" style="box-shadow: inset 0 0 0 1px #DCE6E5">
           <p class="max-w-2xl text-xl text-ink">Each of these has a fix. Some need AI, some don't. The free check-up tells you which, for your business.</p>
-          <a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="btn btn-teal shrink-0">Start your free AI check-up</a>
+          <a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="btn btn-cta shrink-0">Start your free AI check-up</a>
         </div>
       </div>
     </section>
@@ -254,7 +278,63 @@
             <p class="mt-2 text-slate">A short summary of where AI could help you, by email. Then we invite you to a free discovery call to go further.</p>
           </li>
         </ol>
-        <a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="btn btn-teal mt-14">Start your free AI check-up</a>
+        <a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="btn btn-cta mt-14">Start your free AI check-up</a>
+      </div>
+    </section>
+
+    <!-- WEBSITES -->
+    <section id="websites" class="sec bg-white">
+      <div class="mx-auto max-w-wrap px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7">
+          <h2 class="d text-[2rem] md:text-[2.75rem]">A website that brings you customers</h2>
+          <p class="mt-5 max-w-copy text-lg text-slate">Many small businesses still run on an Instagram page or a site nobody updates. We build a clear, fast site that shows what you do, your prices, and how to book, so new customers can say yes without calling you first.</p>
+          <ul class="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-7">
+            <li class="flex gap-4"><span class="m m-fit mt-[.45rem]"></span><div><h3 class="font-bold text-ink">Live in 7 to 10 days</h3><p class="text-slate">You send us your content and photos. We handle the rest.</p></div></li>
+            <li class="flex gap-4"><span class="m m-fit mt-[.45rem]"></span><div><h3 class="font-bold text-ink">Made for phones first</h3><p class="text-slate">Most of your visitors arrive from a phone, so we design for it.</p></div></li>
+            <li class="flex gap-4"><span class="m m-fit mt-[.45rem]"></span><div><h3 class="font-bold text-ink">In your customers' languages</h3><p class="text-slate">English, French, Portuguese, or whatever your customers speak.</p></div></li>
+            <li class="flex gap-4"><span class="m m-test mt-[.45rem]"></span><div><h3 class="font-bold text-ink">Room for AI when it helps</h3><p class="text-slate">Add a booking assistant, a quote form or automatic reminders when you're ready.</p></div></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-5 lg:mt-3 rounded-[1.75rem] bg-paper p-8 md:p-10" style="box-shadow: inset 0 0 0 1px #DCE6E5">
+          <p class="font-semibold text-ink">Website design</p>
+          <p class="mt-4 flex items-baseline gap-3"><span class="text-slate">From</span><span class="price text-[3.75rem] md:text-[4.5rem]">€300</span></p>
+          <p class="mt-4 text-slate">For a one-page site. You get a fixed quote after a free 20-minute call, before any work starts. Hosting and updates are available as a monthly plan.</p>
+          <div class="mt-8 flex flex-col gap-3">
+            <a href="https://calendly.com/ai-clarion-consult/clarion-ai-discovery-call" target="_blank" rel="noopener" class="btn btn-cta">Book a free 20&#8209;minute call</a>
+            <a href="#work" class="btn btn-line">See our work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR WORK -->
+    <section id="work" class="sec ink-bg grain relative overflow-hidden">
+      <div class="relative z-10 mx-auto max-w-wrap px-5 md:px-8">
+        <h2 class="d text-[2rem] md:text-[2.75rem] !text-white">Our work</h2>
+        <p class="mt-5 max-w-copy text-lg text-white/70">Real sites for real businesses, live today. Click through and try them on your phone.</p>
+
+        <!-- One project = one <article>. Duplicate this block to add the next one. -->
+        <article class="mt-14 md:mt-16 grid lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+          <div class="show lg:col-span-7 relative mr-[6%] mb-[8%] lg:mb-0">
+            <a href="https://casa-kreyol.vercel.app" target="_blank" rel="noopener" class="browser block transition-transform duration-500 hover:-translate-y-1" aria-label="Visit the Casa Kreyol website (opens in a new tab)">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url">casa-kreyol.vercel.app</span></div>
+              <img src="brand_assets/work/casa-kreyol-desktop.webp" alt="Casa Kreyol home page on a computer: 'The Caribbean on your plate', with a barbecue photo and a booking card" width="1200" height="750" loading="lazy" class="block w-full h-auto" />
+            </a>
+            <div class="phone" aria-hidden="true"><img src="brand_assets/work/casa-kreyol-mobile.webp" alt="" width="390" height="844" loading="lazy" /></div>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm font-semibold text-amber-light">Caribbean catering, Lisbon</p>
+            <h3 class="d mt-3 text-[1.9rem] md:text-[2.4rem] !text-white">Casa Kreyol</h3>
+            <dl class="mt-7 space-y-5">
+              <div><dt class="font-bold text-white">Before</dt><dd class="mt-1 text-white/70">No website. Customers found the business through Instagram and a poster.</dd></div>
+              <div><dt class="font-bold text-white">What we built</dt><dd class="mt-1 text-white/70">A site in French, English and Portuguese with the menus and prices, the story, upcoming events and a booking request form.</dd></div>
+            </dl>
+            <div class="mt-7 flex flex-wrap gap-2">
+              <span class="tag">Website</span><span class="tag">Booking requests</span><span class="tag">3 languages</span>
+            </div>
+            <a href="https://casa-kreyol.vercel.app" target="_blank" rel="noopener" class="btn btn-ghost-dark mt-9">Visit the site</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -324,6 +404,10 @@
             <p class="mt-3 max-w-copy text-slate">You decide. Many owners act on the quick wins themselves. If you want to go further, we talk it through on a free discovery call, including whether the <a href="audit.html" class="lnk text-teal-deep">AI Opportunity Audit</a> is right for you.</p>
           </details>
           <details class="py-6">
+            <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">How much does a website cost?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper text-xl text-teal" aria-hidden="true">+</span></summary>
+            <p class="mt-3 max-w-copy text-slate">From €300 for a one-page site. The price depends on the number of pages, languages and features. You get a fixed quote after a free 20-minute call, before any work starts.</p>
+          </details>
+          <details class="py-6">
             <summary class="flex items-center justify-between gap-6"><span class="q text-lg font-bold text-ink">What happens to our data?</span><span class="pm grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper text-xl text-teal" aria-hidden="true">+</span></summary>
             <p class="mt-3 max-w-copy text-slate">We treat it as confidential and only use what the assessment needs. Data protection is part of every recommendation.</p>
           </details>
@@ -340,7 +424,7 @@
             <p class="mt-5 max-w-copy text-lg text-white/70">Answer a few questions about your business. We'll reply with a first read on where AI could help, whether or not we end up working together.</p>
           </div>
           <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-stretch">
-            <a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="btn btn-white">Start the free check-up</a>
+            <a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="btn btn-cta">Start the free check-up</a>
             <a href="https://calendly.com/ai-clarion-consult/clarion-ai-discovery-call" target="_blank" rel="noopener" class="btn btn-ghost-dark">Book a free 20&#8209;minute call</a>
             <a href="mailto:ai.clarion.consult@gmail.com" class="btn btn-ghost-dark">ai.clarion.consult@gmail.com</a>
           </div>
@@ -357,6 +441,8 @@
       </a>
       <div class="flex flex-wrap gap-x-7 gap-y-2">
         <a href="#checkup" class="lnk">How it works</a>
+        <a href="#websites" class="lnk">Websites</a>
+        <a href="#work" class="lnk">Our work</a>
         <a href="audit.html" class="lnk">The audit</a>
         <a href="#faq" class="lnk">Questions</a>
         <a href="https://tally.so/r/PR1v5b" target="_blank" rel="noopener" class="lnk">Free check-up</a>
@@ -428,6 +514,11 @@
       render(t.dataset.s);
     }));
     render('services');
+
+    // Work showcase: the phone slides in once, when the project comes into view
+    document.querySelectorAll('.show').forEach(el => new IntersectionObserver(([e], io) => {
+      if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); }
+    }, { threshold: 0.35 }).observe(el));
 
     // Signal rings
     (() => {

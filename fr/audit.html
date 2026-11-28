@@ -64,6 +64,11 @@
     .btn:hover { transform: translateY(-2px); }
     .btn:active { transform: translateY(0) scale(.97); transition-duration: .1s; }
     .btn-teal { background: #0F8A8C; color: #fff; box-shadow: 0 1px 2px rgba(11,102,104,.3), 0 10px 22px -8px rgba(15,138,140,.55); }
+    .btn-cta { background: #F2A93B; color: #0E1A2F; box-shadow: inset 0 -2px 0 rgba(14,26,47,.14), 0 1px 2px rgba(150,90,10,.35), 0 12px 26px -8px rgba(242,169,59,.75); }
+    .btn-cta:hover { background: #FFB84D; }
+    .btn-cta:focus-visible { outline-color: #FFD08A; }
+    header nav .btn, header nav .d { white-space: nowrap; }
+    @media (max-width: 420px) { header nav .btn { padding-inline: .95rem !important; font-size: .8125rem; } header nav > div:last-child { gap: .75rem; } }
     .btn-line { color: #0E1A2F; box-shadow: inset 0 0 0 1.5px #C9D6D5; background: rgba(255,255,255,.6); }
     .btn-white { background: #fff; color: #0E1A2F; }
     .btn-ghost-dark { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.28); }
@@ -118,7 +123,7 @@
         <a href="#start" class="lnk">Pour commencer</a>
         <a href="#faq" class="lnk">Questions</a>
       </div>
-      <div class="flex items-center gap-3 sm:gap-4"><a href="../audit.html" hreflang="en" lang="en" class="lnk text-sm" aria-label="English version">EN</a><a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-teal !py-3 !px-5 text-sm whitespace-nowrap">Check-up<span class="hidden sm:inline">&nbsp;gratuit</span></a></div>
+      <div class="flex items-center gap-3 sm:gap-4"><a href="../audit.html" hreflang="en" lang="en" class="lnk text-sm" aria-label="English version">EN</a><a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-cta !py-3 !px-5 text-sm whitespace-nowrap">Check-up<span class="hidden sm:inline">&nbsp;gratuit</span></a></div>
     </nav>
   </header>
 
@@ -131,7 +136,7 @@
           <h1 class="d mt-4 text-[2.25rem] sm:text-[3rem] lg:text-[3.35rem]">Sachez précisément où l’IA vous fera gagner du temps, en trois semaines.</h1>
           <p class="mt-7 max-w-copy text-lg text-slate">Nous cartographions le fonctionnement réel de votre entreprise, repérons les tâches que l’IA peut vous retirer, vous remettons un plan chiffré et mettons en place avec vous votre premier gain rapide. Un langage clair, sans aucune attache à un fournisseur.</p>
           <div class="mt-10 flex flex-wrap gap-3">
-            <a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-teal">Commencer par le check-up gratuit</a>
+            <a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-cta">Commencer par le check-up gratuit</a>
             <a href="#included" class="btn btn-line">Voir ce qui est inclus</a>
           </div>
           <p class="mt-6 text-sm text-slate">Commencez par un check-up gratuit, puis un appel découverte gratuit.</p>
@@ -228,7 +233,7 @@
         </div>
         <div class="mt-10 flex flex-col md:flex-row md:items-center justify-between gap-8 rounded-[1.75rem] bg-white p-8 md:p-10" style="box-shadow: inset 0 0 0 1px #DCE6E5">
           <p class="max-w-2xl text-xl text-ink">Savoir où vous en êtes ne coûte rien. Le check-up gratuit prend quelques minutes.</p>
-          <a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-teal shrink-0">Commencer le check-up gratuit</a>
+          <a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-cta shrink-0">Commencer le check-up gratuit</a>
         </div>
       </div>
     </section>
@@ -283,7 +288,7 @@
             <h2 class="d text-[1.9rem] md:text-[2.5rem]">Comment démarrer</h2>
             <p class="mt-5 max-w-copy text-slate">Tout commence par deux étapes gratuites, sans engagement tant que vous n’êtes pas sûr que l’audit vous convient.</p>
             <p class="mt-6 max-w-copy text-ink"><span class="font-bold">Notre promesse :</span> si l’IA n’en vaut pas encore la peine pour vous, nous vous le dirons et expliquerons ce qui devrait changer.</p>
-            <a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-teal mt-8">Commencer le check-up gratuit</a>
+            <a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-cta mt-8">Commencer le check-up gratuit</a>
           </div>
           <ol class="lg:col-span-7 relative space-y-8 self-center">
             <span class="absolute left-[1.15rem] top-10 bottom-20 w-0.5 bg-haze" aria-hidden="true"></span>
@@ -374,8 +379,8 @@
             <p class="mt-5 max-w-copy text-lg text-white/70">Répondez à quelques questions sur votre entreprise. Vous recevrez un premier avis sur ce que l’IA pourrait vous apporter, et nous vous inviterons à un appel découverte gratuit.</p>
           </div>
           <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-stretch">
-            <a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-white">Commencer le check-up gratuit</a>
-            <a href="https://calendly.com/ai-clarion-consult/clarion-ai-discovery-call" target="_blank" rel="noopener" class="btn btn-ghost-dark">Réserver un appel gratuit de 20&#8209;minutes</a>
+            <a href="https://tally.so/r/5XjEAb" target="_blank" rel="noopener" class="btn btn-cta">Commencer le check-up gratuit</a>
+            <a href="https://calendly.com/ai-clarion-consult/clarion-ai-discovery-call" target="_blank" rel="noopener" class="btn btn-ghost-dark">Réserver un appel gratuit de 20&nbsp;minutes</a>
             <a href="mailto:ai.clarion.consult@gmail.com" class="btn btn-ghost-dark">ai.clarion.consult@gmail.com</a>
           </div>
         </div>
