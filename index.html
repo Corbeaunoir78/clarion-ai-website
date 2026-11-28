@@ -25,7 +25,7 @@
       theme: {
         extend: {
           colors: {
-            ink: '#0E1A2F', slate: '#5A6679', paper: '#F6F9F8', haze: '#DCE6E5',
+            ink: '#0E1A2F', slate: '#5A6679', paper: '#EBF2F0', haze: '#DCE6E5',
             teal: { DEFAULT: '#0F8A8C', deep: '#0B6668', aqua: '#3ECFC3', wash: '#E3F5F2' },
             amber: { DEFAULT: '#F2A93B', deep: '#B9781A', light: '#FFD08A', wash: '#FDF1DC' },
             off: '#B7C1C6',
@@ -46,7 +46,7 @@
     }
     @media (min-width: 768px) { :root { --sec: 8.5rem; } }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Public Sans', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.7; color: #2B3850; background: #F6F9F8; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Public Sans', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.7; color: #2B3850; background: #EBF2F0; -webkit-font-smoothing: antialiased; }
     .d { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 118%; font-weight: 750; letter-spacing: -0.03em; line-height: 1.04; color: #0E1A2F; }
     .sec { padding-block: var(--sec); }
 
@@ -62,7 +62,7 @@
       radial-gradient(36rem 28rem at 0% 0%, rgba(15,138,140,.10), transparent 60%),
       radial-gradient(30rem 20rem at 8% 100%, rgba(242,169,59,.16), transparent 65%),
       radial-gradient(44rem 22rem at 55% 105%, rgba(220,230,229,.9), transparent 70%),
-      #F6F9F8; }
+      #EBF2F0; }
     .ink-bg { background:
       radial-gradient(36rem 24rem at 100% 0%, rgba(62,207,195,.20), transparent 60%),
       radial-gradient(30rem 22rem at 0% 100%, rgba(15,138,140,.32), transparent 62%),
@@ -112,7 +112,7 @@
     @keyframes halo { 0% { opacity: .9; transform: scale(.6) } 100% { opacity: 0; transform: scale(2.6) } }
 
     /* Pain-point cards: lift, fill and reveal "There's a fix" on hover */
-    .pcard { position: relative; border-radius: 1.5rem; background: #F6F9F8; padding: 1.75rem 1.75rem 2rem; box-shadow: inset 0 0 0 1px #DCE6E5; transition: transform .55s var(--spring); }
+    .pcard { position: relative; border-radius: 1.5rem; background: #EBF2F0; padding: 1.75rem 1.75rem 2rem; box-shadow: inset 0 0 0 1px #DCE6E5; transition: transform .55s var(--spring); }
     .pcard::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #fff; box-shadow: var(--float), inset 0 0 0 1px #E8EFEE; opacity: 0; transition: opacity .35s ease; }
     .pcard > * { position: relative; }
     .pcard:hover { transform: translateY(-6px); }
@@ -206,25 +206,7 @@
     details .pm { transition: transform .45s var(--spring); }
     details[open] .pm { transform: rotate(45deg); }
 
-    /* Sorter card: a scan line reads each task and gives an honest verdict */
-    .sorter { position: relative; display: grid; gap: .6rem; }
-    .sorter li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .8rem 1rem; border-radius: .9rem;
-      background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: rgba(255,255,255,.88); font-size: .92rem; line-height: 1.3;
-      animation: sortRow 9s var(--out) infinite; animation-delay: calc(var(--i) * 1.1s + .5s); }
-    .sorter .v { display: inline-flex; align-items: center; gap: .45rem; flex-shrink: 0; font-size: .75rem; font-weight: 600; color: #8FE3DA; white-space: nowrap;
-      opacity: 0; transform: translateX(-6px); animation: sortV 9s var(--out) infinite; animation-delay: calc(var(--i) * 1.1s + .5s); }
-    .sorter .v.h { color: #F2C57A; }
-    .sorter .m-no { box-shadow: inset 0 0 0 2px #F2C57A; }
-    .sorter::after { content: ''; position: absolute; left: -.5rem; right: -.5rem; top: 0; height: 2px; border-radius: 2px; pointer-events: none;
-      background: linear-gradient(90deg, transparent, #3ECFC3 20%, #3ECFC3 80%, transparent); box-shadow: 0 0 14px 2px rgba(62,207,195,.55);
-      animation: sortScan 9s cubic-bezier(.45,0,.55,1) infinite; }
-    @keyframes sortScan { 0% { top: 0; opacity: 0; } 5% { opacity: 1; } 50% { top: 100%; opacity: 1; } 56%, 100% { top: 100%; opacity: 0; } }
-    @keyframes sortV { 0% { opacity: 0; transform: translateX(-6px); } 6%, 74% { opacity: 1; transform: none; } 82%, 100% { opacity: 0; transform: none; } }
-    @keyframes sortRow { 0% { background: rgba(255,255,255,.06); } 3% { background: rgba(62,207,195,.16); } 12%, 100% { background: rgba(255,255,255,.06); } }
-
     @media (prefers-reduced-motion: reduce) {
-      .sorter .v { opacity: 1; transform: none; }
-      .sorter::after { display: none; }
       *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
       .row { opacity: 1; transform: none; }
       .show:not(.in) .phone { opacity: 1; transform: rotate(4deg); }
@@ -366,17 +348,17 @@
         <ol class="relative mt-16 grid md:grid-cols-3 gap-10">
           <span class="absolute left-[1.15rem] top-2 bottom-24 w-0.5 bg-haze md:left-0 md:right-0 md:top-[1.15rem] md:bottom-auto md:h-0.5 md:w-auto" aria-hidden="true"></span>
           <li class="relative pl-14 md:pl-0">
-            <span class="bob absolute left-0 top-0 md:relative grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-teal text-white" style="box-shadow: 0 0 0 6px #F6F9F8" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17M9 12h6M9 16h4"/></svg><span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-amber text-[.7rem] font-bold text-ink">1</span></span>
+            <span class="bob absolute left-0 top-0 md:relative grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-teal text-white" style="box-shadow: 0 0 0 6px #EBF2F0" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17M9 12h6M9 16h4"/></svg><span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-amber text-[.7rem] font-bold text-ink">1</span></span>
             <h3 class="md:mt-6 text-lg font-bold text-ink">Answer a few questions</h3>
             <p class="mt-2 text-slate">About your team, your tools and what takes up most of your time. It takes a few minutes.</p>
           </li>
           <li class="relative pl-14 md:pl-0">
-            <span class="bob b2 absolute left-0 top-0 md:relative grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-white text-teal" style="box-shadow: 0 0 0 6px #F6F9F8, inset 0 0 0 2px #0F8A8C" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-amber text-[.7rem] font-bold text-ink">2</span></span>
+            <span class="bob b2 absolute left-0 top-0 md:relative grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-white text-teal" style="box-shadow: 0 0 0 6px #EBF2F0, inset 0 0 0 2px #0F8A8C" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-amber text-[.7rem] font-bold text-ink">2</span></span>
             <h3 class="md:mt-6 text-lg font-bold text-ink">We review your answers</h3>
             <p class="mt-2 text-slate">We map your answers against what works for businesses like yours and flag the likely quick wins.</p>
           </li>
           <li class="relative pl-14 md:pl-0">
-            <span class="bob b3 absolute left-0 top-0 md:relative grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-white text-teal" style="box-shadow: 0 0 0 6px #F6F9F8, inset 0 0 0 2px #0F8A8C" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-amber text-[.7rem] font-bold text-ink">3</span></span>
+            <span class="bob b3 absolute left-0 top-0 md:relative grid h-[2.35rem] w-[2.35rem] place-items-center rounded-full bg-white text-teal" style="box-shadow: 0 0 0 6px #EBF2F0, inset 0 0 0 2px #0F8A8C" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span class="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-amber text-[.7rem] font-bold text-ink">3</span></span>
             <h3 class="md:mt-6 text-lg font-bold text-ink">You get a first read</h3>
             <p class="mt-2 text-slate">A short summary of where AI could help you, by email. Then we invite you to a free discovery call to go further.</p>
           </li>
@@ -475,14 +457,9 @@
       <div class="mx-auto max-w-wrap px-5 md:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         <div class="relative overflow-hidden rounded-[1.75rem] lg:aspect-[4/5]" style="box-shadow: var(--float)">
           <div class="ink-bg grain absolute inset-0"></div>
-          <div class="relative flex h-full flex-col justify-between gap-10 p-6 sm:p-8">
-            <img src="brand_assets/clarion-mark-transparent.png" alt="" class="h-14 w-auto self-end opacity-90" />
-            <ul class="sorter" aria-label="Example: how we sort a business's tasks">
-              <li style="--i:0">Answering the same client questions<span class="v"><span class="m m-fit"></span>Strong fit</span></li>
-              <li style="--i:1">Quotes and follow-ups<span class="v"><span class="m m-fit"></span>Strong fit</span></li>
-              <li style="--i:2">Weekly reporting<span class="v"><span class="m m-test"></span>Worth testing</span></li>
-              <li style="--i:3">Calming an unhappy client<span class="v h"><span class="m m-no"></span>Stays human</span></li>
-            </ul>
+          <div class="relative flex h-full flex-col gap-4 p-6 sm:p-8">
+            <img src="brand_assets/clarion-mark-transparent.png" alt="" class="absolute right-6 top-6 sm:right-8 sm:top-8 z-10 h-12 w-auto opacity-90" />
+            <canvas id="mind" class="block w-full flex-1 min-h-[18rem] -mx-6 sm:-mx-8 !w-[calc(100%+3rem)] sm:!w-[calc(100%+4rem)]" aria-hidden="true"></canvas>
             <p class="d text-[1.35rem] !text-white !tracking-[-0.02em] !leading-snug">"Which of our processes could AI actually help with?" Every engagement starts there.</p>
           </div>
         </div>
@@ -777,6 +754,111 @@
       new IntersectionObserver(([e]) => setRunning(e.isIntersecting && !document.hidden)).observe(hero);
       document.addEventListener('visibilitychange', () => setRunning(!document.hidden));
       raf = requestAnimationFrame(frame);
+    })();
+
+    // Mind card: a brain of linked neurons (human on the left, digital on the right)
+    // floating over a cyberspace grid, with light waves running through it.
+    (() => {
+      const cv = document.getElementById('mind');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let seed = 11;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+      // Side-view brain from overlapping lobes (unit box), plus the stem
+      const lobes = [[.30,.38,.19],[.47,.28,.21],[.65,.31,.20],[.79,.45,.15],[.40,.53,.18],[.60,.52,.18],[.21,.52,.13],[.74,.64,.10]];
+      const inBrain = (x, y) => lobes.some(([cx, cy, r]) => (x - cx) ** 2 + ((y - cy) / .9) ** 2 < r * r) || (x > .57 && x < .63 && y > .6 && y < .8);
+      const pts = [];
+      for (let n = 0; n < 30000 && pts.length < 240; n++) {
+        const x = rnd(), y = rnd() * .85;
+        if (inBrain(x, y) && pts.every(p => (p.x - x) ** 2 + (p.y - y) ** 2 > .0011)) pts.push({ x, y, ph: rnd() * 6.28 });
+      }
+      const links = [];
+      pts.forEach((a, i) => { for (let j = i + 1; j < pts.length; j++) { const b = pts[j]; if ((a.x - b.x) ** 2 + (a.y - b.y) ** 2 < .0042) links.push([i, j]); } });
+      const stars = Array.from({ length: 60 }, () => ({ x: rnd(), y: rnd() * .7, s: rnd() }));
+
+      const warm = [242, 197, 122], teal = [62, 207, 195];
+      const mix = t => warm.map((c, i) => Math.round(c + (teal[i] - c) * t));
+      let W = 0, H = 0, bx = 0, by = 0, bw = 0, P = [];
+
+      function size() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        W = cv.clientWidth; H = cv.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bw = Math.min(W * .8, H * 1.05); bx = (W - bw) / 2; by = H * .08;
+        P = pts.map(p => ({ X: bx + p.x * bw, Y: by + p.y * bw, c: mix(Math.min(1, Math.max(0, (p.x - .2) / .6))), sq: p.x > .52, ph: p.ph }));
+      }
+
+      const waveY = (x, t, k) => H * .44 + Math.sin(x * .011 + t * 1.1 + k * 1.7) * H * (.1 + k * .03) + Math.sin(x * .029 - t * .7 + k) * H * .03;
+
+      function draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        // stars drifting through space
+        stars.forEach(s => {
+          const x = ((s.x - t * .006 * (.3 + s.s)) % 1 + 1) % 1 * W;
+          ctx.fillStyle = `rgba(200,240,236,${.15 + .35 * s.s * (.6 + .4 * Math.sin(t * 2 + s.x * 40))})`;
+          ctx.fillRect(x, s.y * H, 1.4, 1.4);
+        });
+        // cyberspace grid floor
+        const hz = H * .68, vx = W / 2;
+        ctx.lineWidth = 1;
+        for (let i = -10; i <= 10; i++) {
+          const g = ctx.createLinearGradient(0, hz, 0, H);
+          g.addColorStop(0, 'rgba(62,207,195,0)'); g.addColorStop(1, 'rgba(62,207,195,.28)');
+          ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(vx + i * W * .02, hz); ctx.lineTo(vx + i * W * .16, H); ctx.stroke();
+        }
+        for (let i = 0; i < 9; i++) {
+          const z = ((i + t * .35) % 9) / 9, y = hz + (H - hz) * z * z;
+          ctx.strokeStyle = `rgba(62,207,195,${.28 * z})`;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        // a pulse travelling left to right, from human to machine
+        const px = ((t * 95) % (W + 400)) - 200;
+        const glow = (x, y) => {
+          let g = 0;
+          for (let k = 0; k < 3; k++) g = Math.max(g, Math.exp(-((y - waveY(x, t, k)) ** 2) / 260));
+          return Math.min(1, g * .7 + Math.exp(-((x - px) ** 2) / 5000) * .9);
+        };
+        const L = P.map(p => glow(p.X, p.Y));
+        // neural links
+        links.forEach(([i, j]) => {
+          const a = P[i], b = P[j], g = (L[i] + L[j]) / 2;
+          ctx.strokeStyle = `rgba(${a.c[0]},${a.c[1]},${a.c[2]},${.08 + g * .5})`;
+          ctx.beginPath(); ctx.moveTo(a.X, a.Y); ctx.lineTo(b.X, b.Y); ctx.stroke();
+        });
+        // waves through space
+        for (let k = 2; k >= 0; k--) {
+          const g = ctx.createLinearGradient(0, 0, W, 0);
+          g.addColorStop(0, 'rgba(242,197,122,0)'); g.addColorStop(.3, `rgba(242,197,122,${.55 - k * .14})`);
+          g.addColorStop(.7, `rgba(62,207,195,${.75 - k * .18})`); g.addColorStop(1, 'rgba(62,207,195,0)');
+          ctx.strokeStyle = g; ctx.lineWidth = k ? 1 : 1.8;
+          ctx.shadowColor = 'rgba(62,207,195,.8)'; ctx.shadowBlur = k ? 0 : 10;
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 6) { const y = waveY(x, t, k); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+          ctx.stroke();
+        }
+        ctx.shadowBlur = 0;
+        // neurons: round (human) to square (digital)
+        P.forEach((p, i) => {
+          const g = L[i], r = 1.3 + g * 2 + Math.sin(t * 2 + p.ph) * .3;
+          ctx.fillStyle = `rgba(${p.c[0]},${p.c[1]},${p.c[2]},${.45 + g * .55})`;
+          if (g > .5) { ctx.shadowColor = `rgb(${p.c})`; ctx.shadowBlur = 8; }
+          if (p.sq) ctx.fillRect(p.X - r, p.Y - r, r * 2, r * 2);
+          else { ctx.beginPath(); ctx.arc(p.X, p.Y, r, 0, 6.283); ctx.fill(); }
+          ctx.shadowBlur = 0;
+        });
+      }
+
+      size();
+      new ResizeObserver(() => { size(); if (reduce) draw(2); }).observe(cv);
+      if (reduce) { draw(2); return; }
+      let raf = 0, on = false, t0 = performance.now();
+      const loop = now => { draw((now - t0) / 1000); raf = requestAnimationFrame(loop); };
+      const run = v => { if (v === on) return; on = v; v ? raf = requestAnimationFrame(loop) : cancelAnimationFrame(raf); };
+      new IntersectionObserver(([e]) => run(e.isIntersecting && !document.hidden)).observe(cv);
+      document.addEventListener('visibilitychange', () => run(!document.hidden && cv.getBoundingClientRect().top < innerHeight));
     })();
   </script>
 </body>
