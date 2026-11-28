@@ -211,8 +211,8 @@ def build_index(t):
         (">Visit the site</a>", ">Voir le site</a>"),
         # --- FAQ: website price ---
         ("How much does a website cost?", "Combien coûte un site web ?"),
-        ("From €300 for a one-page site. The price depends on the number of pages, languages and features. You get a fixed quote after a free 20-minute call, before any work starts.",
-         "À partir de 300&nbsp;€ pour un site d’une page. Le prix dépend du nombre de pages, de langues et de fonctionnalités. Vous recevez un devis ferme après un appel gratuit de 20 minutes, avant tout travail."),
+        ("From €300 excl. VAT for a one-page site. The price depends on the number of pages, languages and features. You get a fixed quote after a free 20-minute call, before any work starts.",
+         "À partir de 300&nbsp;€ HT pour un site d’une page. Le prix dépend du nombre de pages, de langues et de fonctionnalités. Vous recevez un devis ferme après un appel gratuit de 20 minutes, avant tout travail."),
         # --- Hero photo + floating card ---
         ('alt="A child\'s finger touching the fingertip of a white robotic hand"', 'alt="Le doigt d\'un enfant touche le bout du doigt d\'une main robotique blanche"'),
         ("Prefer to talk first?", "Envie d’en parler d’abord ?"),
@@ -256,11 +256,13 @@ def build_index(t):
         ('Our <a href="privacy.html" class="lnk text-teal-deep">privacy policy</a> lists what we collect, who handles it and how long we keep it.',
          'Notre <a href="privacy.html" class="lnk text-teal-deep">politique de confidentialité</a> détaille ce que nous collectons, qui le traite et combien de temps nous le conservons.'),
         # --- Audit price + website framing ---
-        ('<span class="text-slate">From</span> <span class="price text-[2.5rem]">€1,500</span>', '<span class="text-slate">À partir de</span> <span class="price text-[2.5rem]">1&nbsp;500&nbsp;€</span>'),
-        ("Fixed quote after a free discovery call.", "Devis ferme après un appel découverte gratuit."),
+        ("A custom price, fixed before any work starts.", "Un prix sur mesure, fixé avant tout travail."),
+        ("We set it once your free check-up is done, so you only pay for what your business needs.", "Nous le fixons une fois votre check-up gratuit terminé, pour que vous ne payiez que ce dont votre entreprise a besoin."),
         (">A first step into AI</p>", ">Un premier pas vers l’IA</p>"),
         ("Your site is also the easiest place to start with AI: a booking assistant, a quote form or automatic reminders. To go further, the AI Opportunity Audit shows what else is worth doing.",
          "Votre site est aussi l’endroit le plus simple pour commencer avec l’IA : un assistant de réservation, un formulaire de devis ou des rappels automatiques. Pour aller plus loin, l’Audit d’opportunités IA montre ce qui vaut la peine d’être fait ensuite."),
+        ("Most audits for small businesses: €1,500 to 3,000&nbsp;excl.&nbsp;VAT.", "La plupart des audits pour petites entreprises : 1&nbsp;500 à 3&nbsp;000&nbsp;€&nbsp;HT."),
+        ('<span class="text-sm text-slate">excl. VAT</span>', '<span class="text-sm text-slate">HT</span>'),
         # --- Sticky bar ---
         ("A first read on where AI could help your business.", "Un premier avis sur ce que l’IA pourrait apporter à votre entreprise."),
     ] + [FOOT[2:][0]] * 0, "index.html")
@@ -332,8 +334,9 @@ def build_audit(t):
         ("Start with the free check-up", "Commencer par le check-up gratuit"),
         ("Start the free check-up", "Commencer le check-up gratuit"),
         (">Free check-up</a>", ">Check-up gratuit</a>"),
-        ('<span class="text-slate">From</span> <span class="d text-[2.5rem]">€1,500</span>', '<span class="text-slate">À partir de</span> <span class="d text-[2.5rem]">1&nbsp;500&nbsp;€</span>'),
-        ("Fixed quote after a free discovery call.", "Devis ferme après un appel découverte gratuit."),
+        ("A custom price, fixed before any work starts.", "Un prix sur mesure, fixé avant tout travail."),
+        ("We set it once your free check-up is done, so you only pay for what your business needs.", "Nous le fixons une fois votre check-up gratuit terminé, pour que vous ne payiez que ce dont votre entreprise a besoin."),
+        ("Most audits for small businesses: €1,500 to 3,000&nbsp;excl.&nbsp;VAT.", "La plupart des audits pour petites entreprises : 1&nbsp;500 à 3&nbsp;000&nbsp;€&nbsp;HT."),
         ("Start with a free check-up, then a free discovery call.","Commencez par un check-up gratuit, puis un appel découverte gratuit."),
         (">Audit summary</h2>", ">Synthèse de l\u2019audit</h2>"),
         ("Accounting firm, 35 people", "Cabinet comptable, 35 personnes"),
