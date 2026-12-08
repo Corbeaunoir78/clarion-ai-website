@@ -209,6 +209,9 @@ def build_index(t):
         ('<span class="tag">Website</span><span class="tag">Booking requests</span><span class="tag">3 languages</span>',
          '<span class="tag">Site web</span><span class="tag">Demandes de réservation</span><span class="tag">3 langues</span>'),
         (">Visit the site</a>", ">Voir le site</a>"),
+        ('<span class="font-bold text-white">CEO and owner</span>, Hilstonbeef Ltd',
+         '<span class="font-bold text-white">PDG et propriétaire</span>, Hilstonbeef Ltd'),
+        ("Project: a complete point-of-sale (POS) system", "Projet : un système de caisse (POS) complet"),
         # --- FAQ: website price ---
         ("How much does a website cost?", "Combien coûte un site web ?"),
         ("From €300 excl. VAT for a one-page site. The price depends on the number of pages, languages and features. You get a fixed quote after a free 20-minute call, before any work starts.",
